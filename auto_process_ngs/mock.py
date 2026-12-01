@@ -2618,6 +2618,10 @@ sys.exit(MockFastqScreen(version=%s,
         p.add_argument("--threads",action="store")
         p.add_argument("--subset",action="store")
         p.add_argument("--force",action="store_true")
+        p.add_argument("--bwa", action="store")
+        p.add_argument("--bowtie", action="store")
+        p.add_argument("--bowtie2", action="store")
+        p.add_argument("--minimap2", action="store")
         p.add_argument("fastq")
         args = p.parse_args(args)
         # Check input file
