@@ -2843,7 +2843,12 @@ sys.exit(MockMultiQC(version=%s,
         p = argparse.ArgumentParser()
         p.add_argument("--title",action="store")
         p.add_argument("--filename",action="store")
-        p.add_argument("--force",action="store_true")
+        p.add_argument("-o", "--outdir", action="store")
+        p.add_argument("-f", "--force", action="store_true")
+        p.add_argument("-d", "--dirs", action="store_true")
+        p.add_argument("-dd", "--dirs-depth", action="store")
+        p.add_argument("--data-dir", action="store_true")
+        p.add_argument("--no-data-dir", action="store_true")
         p.add_argument("analysis_directory",nargs='+')
         args = p.parse_args(args)
         # Check input directory
@@ -2865,10 +2870,14 @@ For more help, run 'multiqc --help' or visit http://multiqc.info
         else:
             out_file = args.filename
             out_dir = "%s_data" % os.path.splitext(out_file)[0]
+        if args.outdir:
+            out_file = os.path.join(args.outdir, out_file)
+            out_dir = os.path.join(args.outdir, out_dir)
         if not self._no_outputs:
             MockQCOutputs.multiqc(d,multiqc_html=out_file,
                                   version=self._version)
-            os.mkdir(out_dir)
+            if not args.no_data_dir:
+                os.mkdir(out_dir)
         # Exit
         return self._exit_code
 
