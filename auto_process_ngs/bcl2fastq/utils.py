@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 #
 #     bcl2fastq/utils.py: utility functions for bcl2fastq conversion
-#     Copyright (C) University of Manchester 2013-2025 Peter Briggs
+#     Copyright (C) University of Manchester 2013-2026 Peter Briggs
 #
 ########################################################################
 #
@@ -298,18 +298,17 @@ def bclconvert_info(path=None):
         output = version_cmd.subprocess_check_output()[1]
         print(output)
         for line in output.split('\n'):
-            if line.startswith('bcl-convert'):
-                # Extract version from line of the form
-                # bcl-convert Version 00.000.000.3.7.5
-                package_name = 'BCL Convert'
-                try:
-                    package_version = '.'.join(line.split('.')[-3:])
-                except Exception as ex:
-                    logger.warning("Unable to get version from '%s': %s" %
-                                   (line,ex))
+            # Extract version from line with one of the forms:
+            # -- bcl-convert Version 00.000.000.3.7.5
+            # -- bcl-convert Version 4.6.2
+            m = re.match(r'^bcl-convert Version ([0.]*)?([0-9.]+)$', line)
+            if m:
+                package_name = "BCL Convert"
+                package_version = m.group(2)
+                break
     else:
         # No package supplied or located
-        logger.warning("Unable to identify BCLConvert package from '%s'" %
+        logger.warning("Unable to identify BCL Convert package from '%s'" %
                        bclconvert_path)
     # Return what we found
     return (bclconvert_path,package_name,package_version)
