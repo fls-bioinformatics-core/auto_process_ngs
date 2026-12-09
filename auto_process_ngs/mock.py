@@ -3162,7 +3162,7 @@ sys.exit(MockSeqtk(version=%s,
                    exit_code))
             os.chmod(path,0o775)
         with open(path,'r') as fp:
-            print("gtf2bed:")
+            print("seqtk:")
             print("%s" % fp.read())
         return path
 
@@ -3191,12 +3191,18 @@ sys.exit(MockSeqtk(version=%s,
         trimfq.add_argument('-L',action='store')
         trimfq.add_argument('fastq_in')
 
+        # 'sample' subparser
+        sample = sp.add_parser('sample')
+        sample.add_argument('-s',action='store')
+        sample.add_argument('fastq_in')
+        sample.add_argument('sample_size')
+
         # Process command line
         args = p.parse_args()
 
         # Handle commands
-        if args.command == "trimfq":
-            # trimfq command
+        if args.command in ("trimfq", "sample"):
+            # trimfq and sample commands
             # Echo the input Fastq to stdout
             if args.fastq_in == '-':
                 fp = sys.stdin
