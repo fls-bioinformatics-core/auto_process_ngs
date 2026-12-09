@@ -255,6 +255,15 @@ class MockBclConvert(MockBaseExe):
         self._make_exe('BCLConvert','3.7.5','bin','bcl-convert',
                        content="#!/bin/bash\nif [ \"$1\" == \"-V\" ] ; then cat >&2 <<EOF\nbcl-convert Version 00.000.000.3.7.5\nCopyright (c) 2014-2018 Illumina, Inc.\nEOF\nfi")
 
+    def bclconvert_462(self):
+        """
+        Add a mock bcl-convert 4.6.2 installation
+        """
+        # bcl-convert 4.6.2
+        self._makedirs("BCLConvert", "4.6.2", "bin")
+        self._make_exe("BCLConvert", "4.6.2", "bin", "bcl-convert",
+                       content="#!/bin/bash\nif [ \"$1\" == \"-V\" ] ; then cat >&2 <<EOF\nbcl-convert Version 4.6.2\nCopyright (c) 2014-2018 Illumina, Inc.\nEOF\nfi")
+
 class TestGetSequencerPlatform(unittest.TestCase):
     """
     Tests for the get_sequencer_platform function
@@ -788,6 +797,18 @@ class TestBclConvertInfo(unittest.TestCase):
         self.assertEqual(path,exe)
         self.assertEqual(name,'BCL Convert')
         self.assertEqual(version,'3.7.5')
+
+    def test_bclconvert_4_6_2(self):
+        """
+        Collect info for BCL Convert 4.6.2
+        """
+        self.mockbclconvert.bclconvert_462()
+        self.mockbclconvert.set_path()
+        exe = self.mockbclconvert.exes[0]
+        path,name,version = bclconvert_info()
+        self.assertEqual(path,exe)
+        self.assertEqual(name,'BCL Convert')
+        self.assertEqual(version,'4.6.2')
 
 class TestMakeCustomSampleSheet(unittest.TestCase):
     """Tests for the make_custom_sample_sheet function

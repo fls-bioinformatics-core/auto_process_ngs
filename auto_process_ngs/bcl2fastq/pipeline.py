@@ -2692,7 +2692,7 @@ class RunBclConvert(PipelineTask):
             Fastq generation
         """
         # Internal variables
-        self.supported_versions = ('3.7',)
+        self.supported_versions = ('3.7', '4.6')
         self.tmp_out_dir = None
         self.bclconvert_sample_sheet = None
         # Outputs
