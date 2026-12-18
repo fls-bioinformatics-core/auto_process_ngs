@@ -1090,7 +1090,7 @@ Library,Gene Expression,Probe barcode ID,BC016,Sample ID,Donor8_CD4
 Library,Gene Expression,Probe barcode ID,BC016,UMIs per probe barcode,6380271
 """
 
-IMMUNE_PROFILING_METRICS_SUMMARY_10_0_0 = """ategory,Library Type,Grouped By,Group Name,Metric Name,Metric Value
+IMMUNE_PROFILING_METRICS_SUMMARY_10_0_0 = """Category,Library Type,Grouped By,Group Name,Metric Name,Metric Value
 Cells,Antibody Capture,,,Cells,37930
 Cells,Antibody Capture,,,Fraction antibody reads,0.9576988178341168
 Cells,Antibody Capture,,,Mean antibody reads usable per cell,1149
